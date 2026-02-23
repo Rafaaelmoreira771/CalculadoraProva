@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.calculadoraimc.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Calculadora de IMC" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNome" promptText="Digite seu nome" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Altura (m):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtAltura" promptText="Ex: 1.75" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Peso (kg):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtPeso" promptText="Ex: 70.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Calcular IMC" onAction="#onCalcularClick" />
+        <Button text="Salvar" onAction="#onSalvarClick" />
+        <Button text="Carregar" onAction="#onCarregarClick" />
+    </HBox>
+
+    <TableView fx:id="tabela" prefHeight="200.0" prefWidth="400.0">
+        <columns>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="120" />
+            <TableColumn fx:id="colImc" text="IMC" prefWidth="80" />
+            <TableColumn fx:id="colStatus" text="Classificação" prefWidth="180" />
+        </columns>
+    </TableView>
+</VBox>
